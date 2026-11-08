@@ -63,11 +63,21 @@
 
     environment.systemPackages = with pkgs; [
       home-manager
+      sops
       virt-manager
       wget
     ];
 
     systemd.services.syncthing.environment.STNODEFAULTFOLDER = "true";
+
+    sops.secrets = {
+      "syncthing-server-key" = {
+        restartUnits = ["syncthing.service"];
+      };
+      "syncthing-server-cert" = {
+        restartUnits = ["syncthing.service"];
+      };
+    };
 
     services.syncthing = {
       enable = true;
@@ -165,11 +175,9 @@
       };
     };
 
-    virtualisation = {
-      libvirtd = {
-        enable = true;
-        onBoot = "ignore";
-      };
+    virtualisation.libvirtd = {
+      enable = true;
+      onBoot = "ignore";
     };
 
     # TODO this is a VERY hacky solution
@@ -186,7 +194,7 @@
         Restart = "on-failure";
         RestartSec = "5";
         ExecStart = ''
-          ${pkgs.bash}/bin/bash -c '${pkgs.libvirt}/bin/virsh --connect qemu:///system detach-device hass /home/cauterium/VMConfig/usb-device.xml || true && ${pkgs.libvirt}/bin/virsh --connect qemu:///system attach-device hass /home/cauterium/VMConfig/usb-device.xml'
+          ${pkgs.bash}/bin/bash -c '${pkgs.libvirt}/bin/virsh --connect qemu:///system detach-device hass /home/cauterium/HASS VM/usb-device.xml || true && ${pkgs.libvirt}/bin/virsh --connect qemu:///system attach-device hass /home/cauterium/HASS VM/usb-device.xml'
         '';
       };
     };
@@ -237,6 +245,6 @@
     # Or disable the firewall altogether.
     # networking.firewall.enable = false;
 
-    system.stateVersion = "24.05";
+    system.stateVersion = "26.05";
   };
 }

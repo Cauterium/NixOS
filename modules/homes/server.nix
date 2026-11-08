@@ -24,7 +24,7 @@
     home.username = "cauterium";
     home.homeDirectory = "/home/cauterium";
 
-    home.stateVersion = "24.05"; # Please check Home Manager release notes before changing.
+    home.stateVersion = "26.05"; # Please check Home Manager release notes before changing.
 
     home.sessionVariables = {
     };

@@ -5,25 +5,37 @@
     config,
     ...
   }: {
-    boot.initrd.availableKernelModules = ["xhci_pci" "ehci_pci" "ahci" "usb_storage" "ums_realtek" "usbhid" "sd_mod" "sr_mod"];
+    boot.initrd.availableKernelModules = ["xhci_pci" "ehci_pci" "ahci" "ums_realtek" "usbhid" "usb_storage" "sd_mod" "sr_mod"];
     boot.initrd.kernelModules = [];
     boot.kernelModules = ["kvm-intel"];
     boot.extraModulePackages = [];
     boot.kernelPackages = pkgs.linuxPackagesFor pkgs.linux_zen;
 
     fileSystems."/" = {
-      device = "/dev/disk/by-uuid/a3d5dc67-7de8-42df-b696-7d21c8fe488f";
-      fsType = "ext4";
+      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
+      fsType = "btrfs";
+    };
+
+    fileSystems."/home" = {
+      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
+      fsType = "btrfs";
+      options = ["subvol=home"];
+    };
+
+    fileSystems."/nix" = {
+      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
+      fsType = "btrfs";
+      options = ["subvol=nix"];
     };
 
     fileSystems."/boot" = {
-      device = "/dev/disk/by-uuid/5C25-0E12";
+      device = "/dev/disk/by-uuid/698D-84CE";
       fsType = "vfat";
       options = ["fmask=0077" "dmask=0077"];
     };
 
     swapDevices = [
-      {device = "/dev/disk/by-uuid/3e4fc4a0-684a-41fe-aafd-15cadfdd9a17";}
+      {device = "/dev/disk/by-uuid/ab1fee40-b14c-4aaa-84e4-1fc0fdc9c108";}
     ];
 
     # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
