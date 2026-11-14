@@ -35,6 +35,14 @@
 
       programs.vscode = {
         enable = true;
+        package = pkgs.vscode.overrideAttrs (old: {
+          # ln: target 'resources/app/node_modules/@vscode/ripgrep/bin/rg': No such file or directory
+          postPatch =
+            builtins.replaceStrings
+            ["resources/app/node_modules/@vscode/ripgrep/bin/rg"]
+            ["resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg"]
+            old.postPatch;
+        });
         profiles.default.extensions = with pkgs.vscode-extensions;
           [
             arrterian.nix-env-selector

@@ -91,6 +91,15 @@
       after = lib.mkForce ["syncthing.service" "graphical.target"];
     };
 
+    sops.secrets = {
+      "syncthing-laptop-key" = {
+        restartUnits = ["syncthing.service"];
+      };
+      "syncthing-laptop-cert" = {
+        restartUnits = ["syncthing.service"];
+      };
+    };
+
     services.syncthing = {
       enable = true;
       user = "cauterium";

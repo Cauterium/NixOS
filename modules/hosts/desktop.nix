@@ -73,6 +73,15 @@
       after = lib.mkForce ["syncthing.service" "graphical.target"];
     };
 
+    sops.secrets = {
+      "syncthing-desktop-key" = {
+        restartUnits = ["syncthing.service"];
+      };
+      "syncthing-desktop-cert" = {
+        restartUnits = ["syncthing.service"];
+      };
+    };
+
     services.syncthing = {
       enable = true;
       user = "cauterium";
@@ -177,6 +186,7 @@
       mangohud
       musescore
       olympus
+      osu-lazer-bin
       prismlauncher
       rawtherapee
 
