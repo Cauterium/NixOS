@@ -203,6 +203,7 @@
             bitwarden
             darkreader
             i-dont-care-about-cookies
+            keepa
             languagetool
             refined-github
             sponsorblock
@@ -222,6 +223,7 @@
             bitwarden
             darkreader
             i-dont-care-about-cookies
+            keepa
             languagetool
             refined-github
             return-youtube-dislikes
