@@ -107,9 +107,9 @@
 
     programs.rofi = {
       enable = true;
-      font = "FiraCode Nerd Font 15";
-      terminal = "${pkgs.kitty}/bin/kitty";
-      extraConfig = {
+      settings = {
+        font = "FiraCode Nerd Font 15";
+        terminal = "${pkgs.kitty}/bin/kitty";
         modi = "drun,run,window";
         show-icons = true;
         display-drun = " ";

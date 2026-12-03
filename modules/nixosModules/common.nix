@@ -11,6 +11,9 @@
         self.overlays.unstable-packages
       ];
       config.allowUnfree = true;
+      config.permittedInsecurePackages = [
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
+      ];
     };
     nix.settings.experimental-features = ["nix-command" "flakes"];
     nix.settings.auto-optimise-store = true;

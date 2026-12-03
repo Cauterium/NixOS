@@ -162,8 +162,8 @@
       gnome-keyring
       home-manager
       libsecret
-      libsForQt5.qt5.qtquickcontrols2
-      libsForQt5.qt5.qtgraphicaleffects
+      qt5.qtquickcontrols2
+      qt5.qtgraphicaleffects
       xwayland-satellite
     ];
 
@@ -175,7 +175,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     services.gnome.gnome-keyring.enable = true;

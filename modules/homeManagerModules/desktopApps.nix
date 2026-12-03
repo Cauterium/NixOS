@@ -24,6 +24,7 @@
         mecab
         nurl
         obsidian
+        onlyoffice-desktopeditors
         rnote
         texliveFull
         thunderbird
