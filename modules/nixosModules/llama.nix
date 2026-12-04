@@ -35,7 +35,7 @@
           };
         };
       in
-        pkgsWithCuda.llama-cpp.overrideAttrs (oldAttrs: {
+        pkgsWithCuda.cudaPackages_12_8.pkgs.llama-cpp.overrideAttrs (oldAttrs: {
           cmakeFlags =
             (oldAttrs.cmakeFlags or [])
             ++ [
@@ -43,7 +43,7 @@
               (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-march=znver2")
             ];
         });
-      modelsPreset = {
+      settings.models-preset = (pkgs.formats.ini {}).generate "models-preset.ini" {
         "Qwen3.5-9B Accuracy" = {
           np = 1;
           fit = "on";
@@ -65,7 +65,6 @@
         };
 
         "Gemma4-26B-A4B" = {
-          # np = 1;
           hf = "unsloth/gemma-4-26B-A4B-it-GGUF";
           hf-file = "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf";
           alias = "Gemma4";
