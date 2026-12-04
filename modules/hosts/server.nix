@@ -111,7 +111,6 @@
             devices = ["desktopWindows" "desktopLinux" "laptop" "tablet" "smartphone"];
             ignorePatterns = [
               "workspace*.json"
-              ".obsidian/plugins/**/data.json"
               ".obsidian/plugins/**/cache.json"
             ];
           };

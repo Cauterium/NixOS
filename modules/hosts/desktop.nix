@@ -114,7 +114,6 @@
             devices = ["desktopWindows" "laptop" "smartphone" "tablet" "server"];
             ignorePatterns = [
               "workspace*.json"
-              ".obsidian/plugins/**/data.json"
               ".obsidian/plugins/**/cache.json"
               ".obsidian/plugins/obsidian-quiet-outline/markdown-states.json"
             ];
