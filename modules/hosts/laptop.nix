@@ -136,11 +136,13 @@
               ".obsidian/plugins/obsidian-quiet-outline/markdown-states.json"
               "99 - Meta/Vault Config/Action Lists Queries/*"
             ];
+            ignorePerms = true;
           };
 
           "Zotero" = {
             path = "/home/cauterium/Documents/Syncthing/Zotero";
             devices = ["desktopWindows" "desktopLinux" "server"];
+            ignorePerms = true;
           };
         };
       };

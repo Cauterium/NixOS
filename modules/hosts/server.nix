@@ -113,10 +113,12 @@
               "workspace*.json"
               ".obsidian/plugins/**/cache.json"
             ];
+            ignorePerms = true;
           };
           "Zotero" = {
             path = "/home/cauterium/Sync/Zotero";
             devices = ["desktopWindows" "desktopLinux" "laptop"];
+            ignorePerms = true;
           };
         };
       };

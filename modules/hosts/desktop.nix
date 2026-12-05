@@ -117,11 +117,13 @@
               ".obsidian/plugins/**/cache.json"
               ".obsidian/plugins/obsidian-quiet-outline/markdown-states.json"
             ];
+            ignorePerms = true;
           };
 
           "Zotero" = {
             path = "/home/cauterium/Datenplatte/Syncding/Zotero";
             devices = ["desktopWindows" "laptop" "server"];
+            ignorePerms = true;
           };
         };
       };
