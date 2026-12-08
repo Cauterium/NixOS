@@ -67,6 +67,8 @@
 
     home.packages = with pkgs; [
       jq
+      proton-vpn
+      qbittorrent
       socat
       sops
     ];
@@ -99,6 +101,8 @@
       # davinci-resolve
       jq
       pavucontrol
+      proton-vpn
+      qbittorrent
       socat
       sops
       wirelesstools
