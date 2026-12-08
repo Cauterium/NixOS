@@ -118,6 +118,7 @@
         display-window = " ";
         drun-display-format = "{name}";
         window-format = "{w} · {c} · {t}";
+        click-to-exit = false;
       };
 
       theme = let
