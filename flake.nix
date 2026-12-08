@@ -15,16 +15,24 @@
 
     nixvim = {
       url = "github:Cauterium/NixVim";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.import-tree.follows = "import-tree";
+      inputs.flake-parts.follows = "flake-parts";
     };
 
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
 
     sops-nix = {
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     stylix = {
       url = "github:nix-community/stylix";

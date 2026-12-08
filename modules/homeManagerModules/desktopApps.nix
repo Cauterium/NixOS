@@ -69,6 +69,7 @@
 
       programs.vesktop = {
         enable = true;
+        mutableSettings = true;
         settings = {
           discordBranch = "stable";
           minimizeToTray = true;
