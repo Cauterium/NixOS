@@ -164,7 +164,7 @@
           };
 
           clientGroupsBlock = {
-            default = ["main-lists" "custom"];
+            default = ["main-lists"];
           };
         };
 
