@@ -41,6 +41,8 @@
       ];
     };
 
+    hardware.enableRedistributableFirmware = true;
+
     # Set your time zone.
     time.timeZone = "Europe/Berlin";
 

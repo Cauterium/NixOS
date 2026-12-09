@@ -54,7 +54,6 @@
 
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;
-    hardware.enableRedistributableFirmware = true;
 
     programs.xwayland.enable = true;
 
