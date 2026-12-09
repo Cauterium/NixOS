@@ -3,7 +3,6 @@
     home.file.".config/fcitx5/conf/classicui.conf" = {
       force = true;
       text = ''
-        Theme=Tokyonight-Storm
         Font="FiraCode Nerd Font 14"
       '';
     };
