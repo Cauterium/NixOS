@@ -26,7 +26,7 @@
     services.llama-cpp = {
       enable = true;
       package = let
-        pkgsWithCuda = import pkgs.path {
+        pkgsWithCuda = import pkgs.unstable.path {
           inherit (pkgs) system;
           config = {
             allowUnfree = true;
@@ -44,6 +44,29 @@
             ];
         });
       settings.models-preset = (pkgs.formats.ini {}).generate "models-preset.ini" {
+        "Qwen4 35B-A3B" = {
+          np = 1;
+          hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_XXS";
+          alias = "Qwen4";
+          n-cpu-moe = 36;
+          spec-type = "draft-mtp";
+          spec-draft-n-max = 2;
+          flash-attn = "on";
+          cache-type-k = "q4_0";
+          cache-type-v = "q4_0";
+          models-max = 1;
+          load-mode = "mmap";
+          lazy-mode = "on";
+          ot = "per_layer_token_embd=CPU";
+          sleep-idle-seconds = 900;
+          ctx-size = 32 * 1024;
+          temp = 1.0;
+          top-p = 0.95;
+          top-k = 20;
+          min-p = 0.0;
+          fit-target = 256;
+        };
+
         "Qwen3.5-9B Accuracy" = {
           np = 1;
           fit = "on";
