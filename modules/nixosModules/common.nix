@@ -12,6 +12,7 @@
       ];
       config.allowUnfree = true;
       config.permittedInsecurePackages = [
+        # FIXME: Remove this once Zotero doesn't depend on this anymore
         "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
     };
