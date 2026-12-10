@@ -62,6 +62,9 @@
     hardware.bluetooth.enable = true;
     hardware.bluetooth.powerOnBoot = false;
 
+    hardware.graphics.enable = true;
+    hardware.graphics.enable32Bit = true;
+
     boot.supportedFilesystems = ["ntfs"];
 
     programs.xwayland.enable = true;
@@ -199,9 +202,6 @@
         accent = "mauve";
       })
     ];
-
-    hardware.graphics.enable = true;
-    hardware.graphics.enable32Bit = true;
 
     hardware.xone.enable = true;
     hardware.xpadneo.enable = true;
