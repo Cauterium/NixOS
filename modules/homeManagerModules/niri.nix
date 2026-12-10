@@ -57,7 +57,7 @@
           {
             text = "cmd[update:1000] echo \"<span>$(date +\"%H:%M\")</span>\"";
             font_size = 130;
-            font_family = "Firacode Nerd";
+            font_family = "FiraCode Nerd Font";
             position = "0, 240";
             halign = "center";
             valign = "center";
@@ -66,7 +66,7 @@
           {
             text = "cmd[update:1000] echo -e \"$(date +\"%A, %d. %B\")\"";
             font_size = 30;
-            font_family = "Firacode Nerd";
+            font_family = "FiraCode Nerd Font";
             position = "0, 80";
             halign = "center";
             valign = "center";
@@ -75,7 +75,7 @@
           {
             text = "Hello there, $USER";
             font_size = 25;
-            font_family = "Firacode Nerd";
+            font_family = "FiraCode Nerd Font";
             position = "0, -130";
             halign = "center";
             valign = "center";
