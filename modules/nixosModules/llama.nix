@@ -26,16 +26,9 @@
     services.llama-cpp = {
       enable = true;
       package = let
-        pkgsWithCuda = import pkgs.unstable.path {
-          inherit (pkgs) system;
-          config = {
-            allowUnfree = true;
-            cudaSupport = true;
-            cudaCapabilities = ["6.1"];
-          };
-        };
+        pkgsWithCuda = pkgs.unstable.pkgsForCudaArch.sm_61.cudaPackages_12_8.pkgs;
       in
-        pkgsWithCuda.cudaPackages_12_8.pkgs.llama-cpp.overrideAttrs (oldAttrs: {
+        pkgsWithCuda.llama-cpp.overrideAttrs (oldAttrs: {
           cmakeFlags =
             (oldAttrs.cmakeFlags or [])
             ++ [
