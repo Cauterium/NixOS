@@ -316,12 +316,6 @@
         };
       };
 
-      programs.neovim = {
-        defaultEditor = true;
-        viAlias = true;
-        vimAlias = true;
-      };
-
       home.file.".czrc".text = ''
         {
           "path": "cz-conventional-changelog"
