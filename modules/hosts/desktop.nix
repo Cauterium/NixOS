@@ -182,6 +182,8 @@
     pkgs,
     ...
   }: {
+    environment.etc."specialisation".text = "freetime";
+
     environment.systemPackages = with pkgs; [
       gimp
       heroic
