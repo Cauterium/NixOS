@@ -11,9 +11,19 @@
             models = {
               "Qwen4 35B-A3B" = {
                 name = "Qwen4 35B-A3B";
+                # Must match ctx-size in nixosModules/llama.nix
+                limit = {
+                  context = 128 * 1024;
+                  output = 32 * 1024;
+                };
               };
               "Gemma4-26B-A4B" = {
                 name = "Gemma4-26B-A4B";
+                # Must match ctx-size in nixosModules/llama.nix
+                limit = {
+                  context = 256 * 1024;
+                  output = 32 * 1024;
+                };
               };
             };
           };

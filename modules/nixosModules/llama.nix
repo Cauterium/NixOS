@@ -41,7 +41,7 @@
           np = 1;
           hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_XXS";
           alias = "Qwen4";
-          n-cpu-moe = 40;
+          n-cpu-moe = 38;
           spec-type = "draft-mtp";
           spec-draft-n-max = 2;
           flash-attn = "on";
