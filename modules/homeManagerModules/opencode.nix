@@ -17,6 +17,14 @@
                   output = 32 * 1024;
                 };
               };
+              "Qwen4 35B-A3B Long" = {
+                name = "Qwen4 35B-A3B Long";
+                # Must match ctx-size in nixosModules/llama.nix
+                limit = {
+                  context = 256 * 1024;
+                  output = 32 * 1024;
+                };
+              };
               "Gemma4-26B-A4B" = {
                 name = "Gemma4-26B-A4B";
                 # Must match ctx-size in nixosModules/llama.nix

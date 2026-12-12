@@ -23,7 +23,28 @@
       };
     };
 
-    services.llama-cpp = {
+    services.llama-cpp = let
+      qwen4 = {
+        np = 1;
+        hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_XXS";
+        alias = "Qwen4";
+        n-cpu-moe = 36;
+        flash-attn = "on";
+        cache-type-k = "q4_0";
+        cache-type-v = "q4_0";
+        models-max = 1;
+        load-mode = "mmap";
+        lazy-mode = "on";
+        ot = "per_layer_token_embd=CPU";
+        sleep-idle-seconds = 900;
+        ctx-size = 128 * 1024;
+        temp = 1.0;
+        top-p = 0.95;
+        top-k = 20;
+        min-p = 0.0;
+        fit-target = 256;
+      };
+    in {
       enable = true;
       package = let
         pkgsWithCuda = pkgs.unstable.pkgsForCudaArch.sm_61.cudaPackages_12_8.pkgs;
@@ -37,28 +58,14 @@
             ];
         });
       settings.models-preset = (pkgs.formats.ini {}).generate "models-preset.ini" {
-        "Qwen4 35B-A3B" = {
-          np = 1;
-          hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_XXS";
-          alias = "Qwen4";
-          n-cpu-moe = 38;
-          spec-type = "draft-mtp";
-          spec-draft-n-max = 2;
-          flash-attn = "on";
-          cache-type-k = "q4_0";
-          cache-type-v = "q4_0";
-          models-max = 1;
-          load-mode = "mmap";
-          lazy-mode = "on";
-          ot = "per_layer_token_embd=CPU";
-          sleep-idle-seconds = 900;
-          ctx-size = 128 * 1024;
-          temp = 1.0;
-          top-p = 0.95;
-          top-k = 20;
-          min-p = 0.0;
-          fit-target = 256;
-        };
+        "Qwen4 35B-A3B" = qwen4;
+        "Qwen4 35B-A3B Long" =
+          qwen4
+          // {
+            alias = "Qwen4 Long";
+            n-cpu-moe = 40;
+            ctx-size = 256 * 1024;
+          };
 
         "Qwen3.5-9B Accuracy" = {
           np = 1;
