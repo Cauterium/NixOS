@@ -13,6 +13,7 @@
   flake.nixosModules.server = {
     pkgs,
     config,
+    lib,
     ...
   }: {
     imports = [
@@ -35,6 +36,10 @@
     # networking.proxy.default = "http://user:password@proxy:port/";
     # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
+    # Headless server: show kernel/udev boot messages instead of a graphical splash.
+    boot.plymouth.enable = lib.mkForce false;
+    boot.consoleLogLevel = lib.mkForce 4;
+    boot.kernelParams = lib.mkForce [];
     # Enable networking
     networking.networkmanager.enable = true;
 
