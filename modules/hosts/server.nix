@@ -52,7 +52,7 @@
 
     system.autoUpgrade = {
       enable = true;
-      flake = "/home/cauterium/.config/NixOS-System#server";
+      flake = "${config.users.users.cauterium.home}/.config/NixOS-System#server";
       dates = "weekly";
       randomizedDelaySec = "45min";
       allowReboot = true;
