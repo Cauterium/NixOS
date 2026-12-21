@@ -228,27 +228,25 @@
       ];
     };
 
-    networking.firewall.allowedTCPPortRanges = [
-      {
-        from = 100;
-        to = 65535;
-      }
-    ];
-    networking.firewall.allowedUDPPortRanges = [
-      {
-        from = 100;
-        to = 65535;
-      }
+    # Enable the OpenSSH daemon.
+    users.users.cauterium.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICi2KB2Y1XV32ikOY//PqejpxFiO8v0Tc+2K0eXKgQdk brenneisen.fabian+github@gmail.com"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHWKd3yFn05/+UlMMJ2P1wse6+I+Edefcg4Qa1TSSWa4 brenneisen.fabian+github@gmail.com"
     ];
 
-    # Enable the OpenSSH daemon.
+    users.users.root.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHWKd3yFn05/+UlMMJ2P1wse6+I+Edefcg4Qa1TSSWa4 brenneisen.fabian+github@gmail.com"
+    ];
+
     services.openssh = {
       enable = true;
       ports = [22];
+      openFirewall = true;
       settings = {
-        PasswordAuthentication = true;
-        AllowUsers = null;
-        UseDns = true;
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        AllowUsers = ["cauterium"];
+        UseDns = false;
         X11Forwarding = false;
         PermitRootLogin = "no";
       };
