@@ -69,7 +69,6 @@
     environment.systemPackages = with pkgs; [
       home-manager
       sops
-      virt-manager
       wget
     ];
 
