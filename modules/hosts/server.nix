@@ -188,20 +188,30 @@
 
     # TODO this is a VERY hacky solution
     systemd.services.home-assistant-vm = {
-      description = "Home Assistant VM (wait for Zigbee USB)";
+      description = "Home Assistant VM (attach Zigbee USB device)";
       wantedBy = ["multi-user.target"];
 
-      after = ["libvirtd.service"];
+      after = ["libvirtd.service" "libvirt-guests.service"];
       wants = ["libvirtd.service"];
+
+      unitConfig = {
+        RequiresMountsFor = ["/home"];
+        # Retry indefinitely until the USB device/VM is ready.
+        StartLimitIntervalSec = 0;
+      };
+
+      script = ''
+        set -eu
+        xml="/home/cauterium/HASS VM/usb-device.xml"
+        ${pkgs.libvirt}/bin/virsh --connect qemu:///system detach-device hass "$xml" >/dev/null 2>&1 || true
+        ${pkgs.libvirt}/bin/virsh --connect qemu:///system attach-device hass "$xml"
+      '';
 
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5";
-        ExecStart = ''
-          ${pkgs.bash}/bin/bash -c '${pkgs.libvirt}/bin/virsh --connect qemu:///system detach-device hass /home/cauterium/HASS VM/usb-device.xml || true && ${pkgs.libvirt}/bin/virsh --connect qemu:///system attach-device hass /home/cauterium/HASS VM/usb-device.xml'
-        '';
       };
     };
 
