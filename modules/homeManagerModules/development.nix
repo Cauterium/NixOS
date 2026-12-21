@@ -29,6 +29,8 @@
         rustfmt
         # jetbrains.rust-rover
 
+        android-studio
+
         eclipses.eclipse-platform
         jdk21
       ];
