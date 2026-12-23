@@ -11,32 +11,51 @@
     boot.extraModulePackages = [];
     boot.kernelPackages = pkgs.linuxPackagesFor pkgs.linux_zen;
 
-    fileSystems."/" = {
-      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
-      fsType = "btrfs";
+    disko.devices = {
+      disk = {
+        main = {
+          type = "disk";
+          device = "/dev/sda";
+          content = {
+            type = "gpt";
+            partitions = {
+              boot = {
+                size = "1G";
+                type = "EF00";
+                content = {
+                  type = "filesystem";
+                  format = "vfat";
+                  mountpoint = "/boot";
+                  mountOptions = ["fmask=0077" "dmask=0077"];
+                };
+              };
+              swap = {
+                size = "24G";
+                content = {
+                  type = "swap";
+                };
+              };
+              root = {
+                size = "100%";
+                content = {
+                  type = "btrfs";
+                  extraArgs = ["-f"];
+                  mountpoint = "/";
+                  subvolumes = {
+                    "home" = {
+                      mountpoint = "/home";
+                    };
+                    "nix" = {
+                      mountpoint = "/nix";
+                    };
+                  };
+                };
+              };
+            };
+          };
+        };
+      };
     };
-
-    fileSystems."/home" = {
-      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
-      fsType = "btrfs";
-      options = ["subvol=home"];
-    };
-
-    fileSystems."/nix" = {
-      device = "/dev/disk/by-uuid/f1a2d05e-4581-44b1-89e7-a72b6518b192";
-      fsType = "btrfs";
-      options = ["subvol=nix"];
-    };
-
-    fileSystems."/boot" = {
-      device = "/dev/disk/by-uuid/698D-84CE";
-      fsType = "vfat";
-      options = ["fmask=0077" "dmask=0077"];
-    };
-
-    swapDevices = [
-      {device = "/dev/disk/by-uuid/ab1fee40-b14c-4aaa-84e4-1fc0fdc9c108";}
-    ];
 
     # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
     # (the default) this is the recommended approach. When using systemd-networkd it's

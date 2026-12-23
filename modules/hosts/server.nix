@@ -20,6 +20,7 @@
       inputs.stylix.nixosModules.stylix
       inputs.home-manager.nixosModules.default
       inputs.sops-nix.nixosModules.sops
+      inputs.disko.nixosModules.disko
 
       self.nixosModules.server-hardware
 
@@ -142,6 +143,29 @@
       };
     };
 
+    services.uptime-kuma = {
+      enable = true;
+      settings = {
+        HOST = "0.0.0.0";
+        PORT = "3001";
+      };
+    };
+
+    services.ntfy-sh = {
+      enable = true;
+      settings = {
+        base-url = "http://192.168.178.100:2586";
+        listen-http = ":2586";
+      };
+    };
+
+    services.smartd = {
+      enable = true;
+      autodetect = true;
+      # Schedule daily short self-tests and weekly long self-tests.
+      defaults.autodetected = "-a -o on -S on -s (S/../.././02|L/../../7/04)";
+    };
+
     services.blocky = {
       enable = true;
       settings = {
@@ -254,7 +278,7 @@
     };
 
     # Open ports in the firewall.
-    networking.firewall.allowedTCPPorts = [53 8123 22000];
+    networking.firewall.allowedTCPPorts = [53 2586 3001 8123 22000];
     networking.firewall.allowedUDPPorts = [53 22000 21027];
     # Or disable the firewall altogether.
     # networking.firewall.enable = false;
