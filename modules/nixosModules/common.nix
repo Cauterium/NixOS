@@ -19,6 +19,53 @@
     nix.settings.experimental-features = ["nix-command" "flakes"];
     nix.settings.auto-optimise-store = true;
 
+    # Prefer post-quantum algorithms for all SSH clients, falling back only for
+    # peers that do not support them yet.
+    programs.ssh = {
+      kexAlgorithms = [
+        "mlkem768x25519-sha256"
+        "mlkem768nistp256-sha256"
+        "sntrup761x25519-sha512"
+        "sntrup761x25519-sha512@openssh.com"
+        "curve25519-sha256"
+        "curve25519-sha256@libssh.org"
+        "diffie-hellman-group-exchange-sha256"
+      ];
+      ciphers = [
+        "chacha20-poly1305@openssh.com"
+        "aes256-gcm@openssh.com"
+      ];
+      macs = [
+        "hmac-sha2-512-etm@openssh.com"
+      ];
+      hostKeyAlgorithms = [
+        "ssh-mldsa44-ed25519-cert"
+        "ssh-mldsa44-ed25519"
+        "ssh-ed25519-cert-v01@openssh.com"
+        "ssh-ed25519"
+        "rsa-sha2-512-cert-v01@openssh.com"
+        "rsa-sha2-512"
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com"
+        "ecdsa-sha2-nistp256"
+      ];
+      pubkeyAcceptedKeyTypes = [
+        "ssh-mldsa44-ed25519-cert"
+        "ssh-mldsa44-ed25519"
+        "ssh-ed25519-cert-v01@openssh.com"
+        "ssh-ed25519"
+        "rsa-sha2-512-cert-v01@openssh.com"
+        "rsa-sha2-512"
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com"
+        "ecdsa-sha2-nistp256"
+      ];
+      hosts."server 192.168.178.100" = {
+        order = 100;
+        User = "cauterium";
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
+        IdentitiesOnly = true;
+      };
+    };
+
     sops.secrets."github-token" = {
       owner = "cauterium";
     };
