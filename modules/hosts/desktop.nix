@@ -43,6 +43,7 @@
       self.nixosModules.nixos-helper
       self.nixosModules.nvidia
       self.nixosModules.secrets
+      self.nixosModules.streamcontroller
       self.nixosModules.stylix
     ];
 
